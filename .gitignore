@@ -1,7 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-PROJECT_CONTEXT.md
 uploads/*
 reports/*
 data/summaries.json

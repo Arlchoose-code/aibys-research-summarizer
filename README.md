@@ -1,5 +1,10 @@
 # Aibys Research Summarizer
 
+<img width="1920" height="1080" alt="Screenshot (1100)" src="https://github.com/user-attachments/assets/b3ae3e02-9d64-4225-885a-19dc6390786f" />
+<img width="1920" height="1080" alt="Screenshot (1101)" src="https://github.com/user-attachments/assets/4e50202e-6164-4726-84fa-b609cde5a531" />
+
+
+
 AI-powered research paper summarizer. Upload academic papers, arXiv preprints, conference papers, thesis excerpts, technical reports, or TXT research notes, then get plain-language summaries, problem and method breakdowns, key results, contribution lists, limitations, future work, section summaries, follow-up reading questions, and exportable research reports.
 
 Part of the Aibys Document Intelligence series.

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aibys Research Summarizer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Aibys Document Intelligence</p>
+          <h1>Aibys Research Summarizer</h1>
+          <p class="lede">A local first-pass research assistant for turning long papers into structured summaries.</p>
+        </div>
+        <div class="export-actions">
+          <a class="button secondary" href="/api/export/json" download title="Download full JSON history">JSON history</a>
+          <a class="button secondary" href="/api/export/csv" download title="Download combined CSV">CSV export</a>
+        </div>
+      </section>
+
+      <p class="notice">This tool generates AI-assisted summaries. Always verify important claims against the original paper before citing or relying on them.</p>
+
+      <section class="workspace">
+        <div class="primary-column">
+          <section class="upload-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Summarize Papers</h2>
+                <p>Upload PDF or TXT research documents. Multi-file batches are supported.</p>
+              </div>
+              <span id="fileCount">No files selected</span>
+            </div>
+
+            <form id="uploadForm" class="upload-form">
+              <label class="dropzone" for="fileInput" id="dropzone">
+                <input id="fileInput" name="files" type="file" accept=".pdf,.txt" multiple>
+                <span class="dropzone-title">Choose research files</span>
+                <span class="dropzone-copy">PDF papers, arXiv drafts, technical reports, thesis excerpts, or TXT notes.</span>
+              </label>
+              <div id="fileList" class="file-list"></div>
+              <button id="summarizeButton" class="button primary" type="submit">Summarize batch</button>
+            </form>
+
+            <div id="loadingState" class="loading hidden" role="status" aria-live="polite">
+              <div class="loader-head">
+                <div class="spinner" aria-hidden="true"></div>
+                <div>
+                  <strong id="loadingTitle">Processing research batch</strong>
+                  <p id="loadingText">Extracting paper text...</p>
+                </div>
+              </div>
+              <div class="progress"><span></span></div>
+              <ul class="loading-steps">
+                <li class="active">Extract text</li>
+                <li>Read method</li>
+                <li>Find results</li>
+                <li>Save report</li>
+              </ul>
+            </div>
+
+            <div id="errorBox" class="error hidden"></div>
+            <div id="successBox" class="success hidden"></div>
+          </section>
+
+          <section class="dashboard" aria-label="Research dashboard">
+            <article>
+              <span>Total papers</span>
+              <strong id="metricTotal">0</strong>
+            </article>
+            <article>
+              <span>Fields tracked</span>
+              <strong id="metricFields">0</strong>
+            </article>
+            <article>
+              <span>Latest summary</span>
+              <strong id="metricLatest">None</strong>
+            </article>
+          </section>
+
+          <section class="results-stack">
+            <div class="section-heading">
+              <h2>Latest Batch Results</h2>
+            </div>
+            <div id="latestResults" class="empty-state">Upload papers to generate structured research summaries.</div>
+          </section>
+        </div>
+
+        <aside class="history-panel">
+          <div class="panel-heading">
+            <h2>Saved History</h2>
+            <span id="historyCount">0 records</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="summaryCardTemplate">
+      <article class="summary-card">
+        <header class="record-header">
+          <div>
+            <p class="record-type"></p>
+            <h3></h3>
+            <p class="record-meta"></p>
+          </div>
+          <div class="action-row">
+            <a class="button secondary report-link" download title="Download Markdown report">Markdown</a>
+            <button class="button secondary raw-toggle" type="button">Raw JSON</button>
+          </div>
+        </header>
+
+        <p class="plain-summary"></p>
+
+        <div class="quick-grid">
+          <section>
+            <h4>Problem</h4>
+            <p class="problem"></p>
+          </section>
+          <section>
+            <h4>Method</h4>
+            <p class="method"></p>
+          </section>
+          <section>
+            <h4>Key Result</h4>
+            <p class="key-result"></p>
+          </section>
+          <section>
+            <h4>So What?</h4>
+            <p class="so-what"></p>
+          </section>
+        </div>
+
+        <div class="detail-grid">
+          <section class="contributions"></section>
+          <section class="datasets"></section>
+          <section class="experiments"></section>
+          <section class="limitations"></section>
+          <section class="future-work"></section>
+          <section class="follow-ups"></section>
+        </div>
+
+        <section class="section-summaries"></section>
+        <section class="terms"></section>
+        <section class="citation-notes"></section>
+        <pre class="raw-json hidden"></pre>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

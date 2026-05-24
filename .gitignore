@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+PROJECT_CONTEXT.md
+uploads/*
+reports/*
+data/summaries.json
+data/summaries.csv
+!uploads/.gitkeep
+!reports/.gitkeep
+!data/.gitkeep
